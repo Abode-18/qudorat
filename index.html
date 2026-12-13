@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#46536a">
+  <title>اختبار الأقسام</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">اختبار</span><span>الأقسام الأكثر تكرارًا</span></div>
+    <div class="top-actions"><a class="text-btn" href="dashboard.html">لوحة إدارة الأسئلة</a><span id="header-progress">0 / 0 مجاب</span><button id="reset-btn" class="text-btn" type="button">إعادة المحاولة</button></div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <p class="eyebrow">اختبار تدريبي</p>
+      <h1>اختبر معلوماتك</h1>
+      <p>اختر القسم، أجب عن الأسئلة، ثم سلّم إجاباتك لعرض النتيجة والإجابات الصحيحة.</p>
+    </section>
+
+    <nav class="section-nav" aria-label="الأقسام">
+      <label for="section-select">اختر القسم</label>
+      <select id="section-select"></select>
+      <div class="section-count" id="section-count"></div>
+    </nav>
+
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progress-label">التقدم في القسم</span><span id="progress-number">0%</span></div>
+      <div class="progress-track"><div id="progress-bar"></div></div>
+    </div>
+
+    <form id="quiz-form">
+      <div id="questions-container"></div>
+      <div class="submit-row">
+        <button class="submit-btn" type="submit">تسليم الإجابات</button>
+        <button class="next-btn" id="next-section" type="button">القسم التالي ←</button>
+      </div>
+    </form>
+
+    <section id="result" class="result-card" hidden aria-live="polite">
+      <div class="result-head"><div><p class="eyebrow">نتيجتك</p><h2>ملخص الإجابات</h2></div><div class="score" id="score">0 / 0</div></div>
+      <div class="stats">
+        <div><strong id="correct-count">0</strong><span>إجابة صحيحة</span></div>
+        <div><strong id="wrong-count">0</strong><span>إجابة خاطئة</span></div>
+        <div><strong id="unanswered-count">0</strong><span>غير مجابة</span></div>
+      </div>
+      <p class="result-note">الإجابات الصحيحة مميزة باللون الأخضر، وإجابتك الخاطئة موضحة أسفل السؤال.</p>
+      <button class="submit-btn" id="edit-btn" type="button">العودة للمراجعة</button>
+    </section>
+
+    <footer>اختبار تدريبي · يمكنك التنقل بين الأقسام في أي وقت</footer>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#46536a"><title>لوحة إدارة الأسئلة</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">إدارة</span><span>لوحة إدارة بنك الأسئلة</span></div>
+  <nav class="top-actions"><a class="nav-link" href="#passage-manager">إضافة قطعة</a><a href="index.html">العودة للاختبار</a><span id="save-state">التعديلات محفوظة محليًا</span></nav>
+</header>
+<main class="layout">
+  <section class="intro"><div><p class="eyebrow">إدارة المحتوى</p><h1>إضافة الأسئلة وتعديلها</h1><p>حرّر الأقسام والأسئلة والقطع، ثم صدّر ملف بنك الأسئلة لتحديث موقع الاختبار.</p></div>
+    <div class="toolbar"><button id="export-js" class="primary">تصدير questions.js</button><button id="export-json">نسخة احتياطية JSON</button><label class="file-btn">استيراد نسخة JSON<input id="import-json" type="file" accept=".json,application/json"></label></div>
+  </section>
+  <section class="summary" aria-label="إحصاءات">
+    <div><strong id="total-questions">0</strong><span>سؤال</span></div><div><strong id="total-sections">0</strong><span>قسم</span></div><div><strong id="total-passages">0</strong><span>قطعة</span></div><div><strong id="total-ungraded">0</strong><span>غير محسوب / غير مؤكد</span></div>
+  </section>
+  <section id="passage-manager" class="passage-manager passage-manager-prominent">
+    <div class="passage-head"><div><p class="eyebrow">إضافة وتحرير النصوص القرائية</p><h2>إدارة القطع</h2><p class="passage-description">أضف نص القطعة هنا، ثم اربطها بالأسئلة من خانة «القطعة المرتبطة» داخل محرر السؤال.</p></div><button id="add-passage" class="primary">+ إضافة قطعة جديدة</button></div>
+    <div class="passage-grid">
+      <div class="field"><label for="passage-select">القطع المحفوظة (اختر للتعديل)</label><select id="passage-select"><option value="">قطعة جديدة...</option></select></div>
+      <div class="field"><label for="passage-title">عنوان القطعة</label><input id="passage-title" placeholder="مثال: مرض باركنسون"></div>
+      <div class="field span-2"><label for="passage-text">نص القطعة</label><textarea id="passage-text" rows="7" placeholder="ألصق نص القطعة كاملًا هنا، من دون إجابات أو تظليل..."></textarea><small>سيظهر النص قبل أول سؤال مرتبط به في الاختبار. لا تضع الإجابات أو خيارات الأسئلة داخل نص القطعة.</small></div>
+      <div class="field"><label for="passage-page">صفحة المصدر (اختياري)</label><input id="passage-page" type="number" min="1" placeholder="مثال: 23"></div>
+      <div class="passage-actions"><button id="save-passage" class="primary" type="button">حفظ القطعة</button><button id="delete-passage" class="danger-outline" type="button">حذف القطعة</button></div>
+    </div>
+    <p class="hint">بعد الحفظ: افتح السؤال المطلوب، ثم اختر اسم القطعة من قائمة «القطعة المرتبطة» واحفظ السؤال. يمكن ربط عدة أسئلة بالقطعة نفسها.</p>
+  </section>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="side-head"><h2>الأسئلة</h2><button id="add-question" class="primary small">+ سؤال جديد</button></div>
+      <input id="search" class="search" type="search" placeholder="ابحث في الأسئلة...">
+      <label class="field-label" for="filter-section">القسم</label><select id="filter-section"></select>
+      <div class="list-meta"><span id="list-count">0 سؤال</span><button id="clear-filter" class="link-btn">إظهار الكل</button></div>
+      <div id="question-list" class="question-list"></div>
+    </aside>
+    <section class="editor-area">
+      <div id="empty-state" class="empty-state"><div class="empty-icon">✎</div><h2>اختر سؤالًا لتعديله</h2><p>أو اضغط «سؤال جديد» لإضافة سؤال إلى أحد الأقسام.</p></div>
+      <form id="question-form" class="editor" hidden>
+        <div class="editor-heading"><div><p class="eyebrow" id="editor-mode">تحرير السؤال</p><h2 id="editor-title">السؤال</h2></div><div class="editor-actions"><button type="button" id="duplicate-question">نسخ السؤال</button><button type="button" id="delete-question" class="danger-outline">حذف</button></div></div>
+        <div class="form-grid">
+          <div class="field span-2"><label for="q-section">القسم</label><select id="q-section" required></select></div>
+          <div class="field span-2"><label for="q-type">نوع السؤال</label><select id="q-type"><option value="standard">سؤال عادي</option><option value="odd">اختر المفردة الشاذة (أربعة خيارات)</option></select></div>
+          <div class="field span-2"><label for="q-text">نص السؤال</label><textarea id="q-text" rows="3" placeholder="اكتب السؤال هنا" required></textarea><small>في سؤال المفردة الشاذة سيظهر العنوان تلقائيًا: «اختر المفردة الشاذة».</small></div>
+          <div class="field"><label for="q-highlight">لون الإجابة في المصدر</label><select id="q-highlight"><option value="yellow">أصفر — مؤكدة حسب المصدر</option><option value="blue">أزرق — غير مؤكدة</option><option value="none">لا يوجد تظليل</option></select></div>
+          <div class="field"><label for="q-answer">الإجابة الصحيحة</label><select id="q-answer"><option value="">غير محددة / لا تُحسب</option></select></div>
+          <div class="field"><label for="q-page">رقم صفحة PDF</label><input id="q-page" type="number" min="1" placeholder="مثال: 12"></div>
+          <div class="field"><label for="q-passage">القطعة المرتبطة (اختياري)</label><select id="q-passage"><option value="">لا توجد قطعة</option></select></div>
+          <div class="field span-2"><label>الخيارات</label><div id="options-editor" class="options-editor"></div><div class="option-controls"><button type="button" id="add-option">+ إضافة خيار</button><span id="option-hint">يمكنك إضافة أو حذف الخيارات.</span></div></div>
+          <div class="field span-2"><label for="q-note">ملاحظة داخلية (اختياري)</label><textarea id="q-note" rows="2" placeholder="مثال: الخيار في المصدر غير واضح، يحتاج مراجعة"></textarea></div>
+        </div>
+        <div class="save-row"><button class="primary" type="submit">حفظ السؤال</button><button type="button" id="cancel-edit">إلغاء</button><span id="form-message" role="status"></span></div>
+      </form>
+    </section>
+  </div>
+  <section class="workflow-note"><strong>طريقة تحديث الموقع بعد التعديل</strong><ol><li>احفظ الأسئلة من لوحة الإدارة؛ تحفظ التعديلات مؤقتًا في هذا المتصفح أيضًا.</li><li>اضغط «تصدير questions.js».</li><li>استبدل ملف <code>questions.js</code> الموجود بجانب <code>index.html</code> بالملف الذي تم تنزيله.</li><li>افتح الاختبار لمشاهدة التحديثات.</li></ol><p>احتفظ بنسخة JSON احتياطية قبل استيراد بنك جديد أو استبداله.</p></section>
+</main>
+<script src="questions.js"></script><script src="dashboard.js"></script>
+</body></html>
