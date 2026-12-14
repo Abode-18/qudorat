@@ -3604,9 +3604,12 @@ window.QUESTION_BANK = [
     "section": "قسم المروءة",
     "question": "لا تكن ممن يجمع علم العلماء، وحكم الحكماء، ويجري في مجرى الأدباء.",
     "options": [
+      "العلماء",
+      "الحكماء",
+      "يجري",
       "الأدباء"
     ],
-    "answer": 0,
+    "answer": 3,
     "highlight": "yellow",
     "sourcePage": 41
   },
