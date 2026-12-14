@@ -42,7 +42,7 @@
         <div class="editor-heading"><div><p class="eyebrow" id="editor-mode">تحرير السؤال</p><h2 id="editor-title">السؤال</h2></div><div class="editor-actions"><button type="button" id="duplicate-question">نسخ السؤال</button><button type="button" id="delete-question" class="danger-outline">حذف</button></div></div>
         <div class="form-grid">
           <div class="field span-2"><label for="q-section">القسم</label><select id="q-section" required></select></div>
-          <div class="field span-2"><label for="q-type">نوع السؤال</label><select id="q-type"><option value="standard">سؤال عادي</option><option value="odd">اختر المفردة الشاذة (أربعة خيارات)</option></select></div>
+          <div class="field span-2"><label for="q-type">نوع السؤال</label><select id="q-type"><option value="standard">سؤال عادي</option><option value="odd">اختر المفردة الشاذة (حتى أربعة خيارات)</option></select></div>
           <div class="field span-2"><label for="q-text">نص السؤال</label><textarea id="q-text" rows="3" placeholder="اكتب السؤال هنا" required></textarea><small>في سؤال المفردة الشاذة سيظهر العنوان تلقائيًا: «اختر المفردة الشاذة».</small></div>
           <div class="field"><label for="q-highlight">لون الإجابة في المصدر</label><select id="q-highlight"><option value="yellow">أصفر — مؤكدة حسب المصدر</option><option value="blue">أزرق — غير مؤكدة</option><option value="none">لا يوجد تظليل</option></select></div>
           <div class="field"><label for="q-answer">الإجابة الصحيحة</label><select id="q-answer"><option value="">غير محددة / لا تُحسب</option></select></div>
@@ -62,7 +62,7 @@
   bankScript.src = 'questions.js?v=' + Date.now();
   bankScript.onload = () => {
     const dashboard = document.createElement('script');
-    dashboard.src = 'dashboard.js?v=2';
+    dashboard.src = 'dashboard.js?v=3';
     document.body.append(dashboard);
   };
   bankScript.onerror = () => {

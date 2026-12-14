@@ -123,14 +123,14 @@
       const row=document.createElement('div'); row.className='option-edit';
       const radio=document.createElement('input'); radio.type='radio'; radio.name='correct-answer'; radio.title='تحديد الإجابة الصحيحة'; radio.checked=answer === index; radio.addEventListener('change',()=>{ els.answer.value=String(index); });
       const input=document.createElement('input'); input.type='text'; input.value=value ?? ''; input.placeholder=`الخيار ${index+1}`; input.dataset.optionIndex=index; input.setAttribute('aria-label',`نص الخيار ${index+1}`);
-      const remove=document.createElement('button'); remove.type='button'; remove.textContent='حذف'; remove.disabled=options.length<=2; remove.addEventListener('click',()=>{
-        const next=readOptions().filter((_,i)=>i!==index); let nextAnswer=Number(els.answer.value); if (!Number.isInteger(nextAnswer)) nextAnswer=null; else if(nextAnswer===index) nextAnswer=null; else if(nextAnswer>index) nextAnswer--;
+      const remove=document.createElement('button'); remove.type='button'; remove.textContent='حذف'; remove.disabled=options.length<=1; remove.addEventListener('click',()=>{
+        const next=readOptions().filter((_,i)=>i!==index); let nextAnswer=els.answer.value===''?null:Number(els.answer.value); if (!Number.isInteger(nextAnswer)) nextAnswer=null; else if(nextAnswer===index) nextAnswer=null; else if(nextAnswer>index) nextAnswer--;
         renderOptions(next,nextAnswer);
       });
       row.append(radio,input,remove); els.options.append(row);
     });
     updateAnswerSelect(answer);
-    $('option-hint').textContent = els.type.value==='odd' ? 'يجب أن يحتوي سؤال المفردة الشاذة على أربعة خيارات بالضبط.' : 'حدد زر الدائرة بجانب الخيار الصحيح، أو اترك الإجابة غير محددة.';
+    $('option-hint').textContent = 'يكفي خيار واحد. تُتجاهل الخيارات الفارغة عند الحفظ.';
   }
   function readOptions(){ return [...els.options.querySelectorAll('input[type="text"]')].map(input=>input.value.trim()); }
   function updateAnswerSelect(answer){
@@ -140,12 +140,14 @@
   }
   function saveQuestion(event){
     event.preventDefault();
-    const type=els.type.value; const options=readOptions();
-    if (type==='odd' && options.length!==4){ alert('سؤال المفردة الشاذة يجب أن يحتوي على أربعة خيارات بالضبط.'); return; }
-    if (options.length<2 || options.some(v=>!v)){ alert('أدخل خيارين على الأقل، ولا تترك أي خيار فارغًا.'); return; }
+    const type=els.type.value;
+    const rows=readOptions();
+    const options=rows.filter(Boolean);
+    if (!options.length){ alert('أدخل خيارًا واحدًا على الأقل.'); return; }
     const section=els.section.value; if(!section){ alert('اختر القسم.'); return; }
-    const answer=els.answer.value===''?null:Number(els.answer.value);
-    if(answer!==null && (!Number.isInteger(answer)||answer<0||answer>=options.length)){ alert('الإجابة المحددة غير صالحة.'); return; }
+    const selected=els.answer.value===''?null:Number(els.answer.value);
+    if (selected!==null && !rows[selected]){ alert('أدخل نص الإجابة المحددة أو ألغِ تحديدها.'); return; }
+    const answer=selected===null?null:rows.slice(0,selected).filter(Boolean).length;
     const isOdd=type==='odd';
     const old = !isNew ? data.questions.find(q=>q.id===selectedId) : null;
     const q={...(old||{}),id:old?.id ?? nextId(),section,question:isOdd?FIXED_ODD_TITLE:els.text.value.trim(),options,answer,highlight:els.highlight.value,sourcePage:els.page.value?Number(els.page.value):undefined,passageId:els.passage.value||undefined,note:els.note.value.trim()||undefined,type:isOdd?'odd-one-out':undefined,title:isOdd?FIXED_ODD_TITLE:undefined,prompt:isOdd?(els.text.value.trim()||undefined):undefined};
@@ -283,10 +285,10 @@
   $('cancel-edit').addEventListener('click',()=>{els.form.hidden=true;els.empty.hidden=false;selectedId=null;renderList();});
   $('delete-question').addEventListener('click',deleteQuestion);
   $('duplicate-question').addEventListener('click',duplicateQuestion);
-  $('add-option').addEventListener('click',()=>{const opts=readOptions();if(els.type.value==='odd'&&opts.length>=4){alert('سؤال المفردة الشاذة يجب أن يحتوي على أربعة خيارات فقط.');return;}opts.push('');const answer=els.answer.value===''?null:Number(els.answer.value);renderOptions(opts,answer);});
+  $('add-option').addEventListener('click',()=>{const opts=readOptions();if(els.type.value==='odd'&&opts.length>=4){alert('سؤال المفردة الشاذة يقبل أربعة خيارات كحد أقصى.');return;}opts.push('');const answer=els.answer.value===''?null:Number(els.answer.value);renderOptions(opts,answer);});
   els.type.addEventListener('change',()=>{
     if(els.type.value==='odd'){
-      const opts=readOptions().slice(0,4); while(opts.length<4)opts.push(''); renderOptions(opts,els.answer.value===''?null:Number(els.answer.value));
+      const opts=readOptions().slice(0,4);  renderOptions(opts,els.answer.value===''?null:Number(els.answer.value));
       $('editor-title').textContent=FIXED_ODD_TITLE;
     } else { $('editor-title').textContent=isNew?'سؤال جديد':'تحرير السؤال'; }
   });
