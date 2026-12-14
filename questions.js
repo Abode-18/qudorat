@@ -7729,5 +7729,32 @@ window.QUESTION_BANK = [
     "highlight": "yellow",
     "sourcePage": 114,
     "passageId": "القمر_الصناعي"
+  },
+  {
+    "id": 528,
+    "section": "قسم المروءة",
+    "question": "كم عدد صفات المروءة المذكورة في النص",
+    "options": [
+      "واحد",
+      "اثنان",
+      "ثلاثة",
+      "أربعة"
+    ],
+    "answer": 3,
+    "highlight": "yellow",
+    "sortOrder": 9
+  },
+  {
+    "id": 529,
+    "section": "قسم المروءة",
+    "question": "يعود الضمير (الهاء) في كلمة (يدنسها)",
+    "options": [
+      "المروءة",
+      "النفس",
+      "الأخلاق"
+    ],
+    "answer": 0,
+    "highlight": "yellow",
+    "sortOrder": 10
   }
 ];
