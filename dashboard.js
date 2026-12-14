@@ -1,13 +1,17 @@
 (() => {
   'use strict';
-  const STORAGE_KEY = 'arabicQuizAdminDraft_v1';
+  const STORAGE_KEY = 'arabicQuizAdminDraft_v2:' + location.pathname;
   const FIXED_ODD_TITLE = 'اختر المفردة الشاذة';
   const base = {
     sections: [...(window.QUIZ_SECTIONS || [])],
     questions: structuredClone(window.QUESTION_BANK || []),
     passages: structuredClone(window.QUIZ_PASSAGES || {})
   };
-  let data = loadDraft();
+  if (!Array.isArray(window.QUESTION_BANK) || !Array.isArray(window.QUIZ_SECTIONS) || !window.QUIZ_PASSAGES) {
+    document.getElementById('save-state').textContent = 'تعذر تحميل questions.js. تحقق من الملف وأعد تحميل الصفحة.';
+    return;
+  }
+  let data = clone(base);
   let selectedId = null;
   let selectedPassageId = '';
   let isNew = false;
@@ -21,18 +25,31 @@
   };
 
   function clone(value){ return JSON.parse(JSON.stringify(value)); }
-  function loadDraft(){
+  // Saved drafts are recovery downloads only. Always edit the loaded file.
+  function offerDraft(key, label){
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return clone(base);
+      const saved = localStorage.getItem(key);
+      if (!saved) return;
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed.sections) && Array.isArray(parsed.questions) && parsed.passages && typeof parsed.passages === 'object') return parsed;
+      if (!Array.isArray(parsed.questions) || serialize(parsed) === serialize(base)) return;
+      const button = document.createElement('button');
+      button.textContent = label + ' (' + parsed.questions.length + ' سؤالًا)';
+      button.addEventListener('click', () => download(saved,'draft-' + parsed.questions.length + '.json','application/json;charset=utf-8'));
+      $('export-json').after(button);
     } catch (error) { console.warn('Could not load local draft', error); }
-    return clone(base);
   }
+  offerDraft('arabicQuizAdminDraft_v1','تنزيل المسودة القديمة');
+  offerDraft(STORAGE_KEY,'تنزيل المسودة السابقة');
+  $('save-state').textContent = 'تم تحميل questions.js • الملف غير مرتبط للحفظ';
+  let lastSynced = serialize(base);
+  let linkedFile = null;
+  let pending = false;
+  let revision = 0;
   function persist(){
+    revision++;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); $('save-state').textContent = 'التعديلات محفوظة محليًا'; }
     catch (error) { $('save-state').textContent = 'تعذر الحفظ المحلي؛ صدّر نسخة احتياطية'; }
+    if (linkedFile) syncFile();
     renderStats();
   }
   function renderStats(){
@@ -136,7 +153,7 @@
     Object.keys(q).forEach(k=>q[k]===undefined && delete q[k]);
     if(old){ const index=data.questions.findIndex(item=>item.id===old.id); data.questions[index]=q; }
     else { q.sortOrder = data.questions.filter(item=>item.section===section).length+1; data.questions.push(q); selectedId=q.id; isNew=false; }
-    persist(); renderList(); openQuestion(q.id); toast('تم حفظ السؤال. صدّر questions.js لتحديث الاختبار.');
+    persist(); renderList(); openQuestion(q.id); toast('تم تحديث السؤال.');
   }
   function nextId(){ return Math.max(0,...data.questions.map(q=>Number(q.id)||0))+1; }
   function deleteQuestion(){
@@ -168,9 +185,86 @@
     const id=els.passageSelect.value; if(!id)return; if(!confirm('سيتم حذف القطعة وفصل الأسئلة المرتبطة بها عنها. هل تريد المتابعة؟'))return;
     delete data.passages[id]; data.questions.forEach(q=>{if(q.passageId===id) delete q.passageId;}); selectedPassageId=''; persist(); refreshSelects(); loadPassage(); toast('تم حذف القطعة وفصل الأسئلة المرتبطة بها.');
   }
+  function serialize(bank){
+    return `window.QUIZ_SECTIONS = ${JSON.stringify(bank.sections,null,2)};\nwindow.QUIZ_PASSAGES = ${JSON.stringify(bank.passages,null,2)};\nwindow.QUESTION_BANK = ${JSON.stringify(bank.questions,null,2)};\n`;
+  }
+  const linkButton = $('link-file');
+  linkButton.hidden = !window.showOpenFilePicker;
+  linkButton.addEventListener('click', async () => {
+    if (linkedFile) {
+      linkedFile = null;
+      linkButton.textContent = 'ربط questions.js';
+      $('save-state').textContent = 'الحفظ في المتصفح فقط';
+      return;
+    }
+    linkButton.disabled = true;
+    try {
+      const [handle] = await window.showOpenFilePicker({types:[{description:'questions.js',accept:{'text/javascript':['.js']}}]});
+      if (handle.name !== 'questions.js') throw new Error('اختر ملف questions.js');
+      if (await handle.requestPermission({mode:'readwrite'}) !== 'granted') throw new Error('تعذر الحصول على إذن الكتابة');
+      const original = await (await handle.getFile()).text();
+      const normalized = original.replace(/\r\n/g,'\n');
+      if (normalized !== serialize(data)) {
+        if (normalized !== lastSynced) throw new Error('الملف مختلف. احفظ نسخة JSON وأعد تحميل الصفحة قبل الربط.');
+        if (!confirm('تختلف المسودة عن الملف. هل تريد تطبيق جميع تغييرات المسودة على questions.js الآن؟')) return;
+      }
+      lastSynced = normalized;
+      linkedFile = {handle, original};
+      linkButton.textContent = 'فصل الملف';
+      await syncFile();
+    } catch (error) {
+      if (error.name !== 'AbortError') alert(error.message);
+    } finally { linkButton.disabled = false; }
+  });
+
+  async function syncFile(){
+    $('save-state').textContent = 'جارٍ حفظ questions.js…';
+    if (pending) return;
+    pending = true;
+    linkButton.disabled = true;
+    try {
+      let current;
+      do {
+        current = revision;
+        const {handle, original} = linkedFile;
+        const next = serialize(data).replace(/\n/g, original.includes('\r\n') ? '\r\n' : '\n');
+        if (next === original) continue;
+        if (await (await handle.getFile()).text() !== original) throw new Error('تغيّر الملف خارج اللوحة. لم يتم استبداله.');
+        const encoder = new TextEncoder();
+        const before = encoder.encode(original), after = encoder.encode(next);
+        let start = 0, end = after.length;
+        while (start < end && before[start] === after[start]) start++;
+        if (before.length === end) {
+          while (end > start && before[end-1] === after[end-1]) end--;
+        }
+        const stream = await handle.createWritable({keepExistingData:true});
+        try {
+          if (end > start) await stream.write({type:'write', position:start, data:after.subarray(start,end)});
+          if (after.length < before.length) await stream.truncate(after.length);
+          await stream.close();
+        } catch (error) {
+          await stream.abort().catch(()=>{});
+          throw error;
+        }
+        linkedFile.original = next;
+        lastSynced = next.replace(/\r\n/g,'\n');
+      } while (current !== revision);
+      $('save-state').textContent = 'تم الحفظ في questions.js';
+    } catch (error) {
+      linkedFile = null;
+      linkButton.textContent = 'ربط questions.js';
+      $('save-state').textContent = 'تعذر تحديث الملف. احتفظ بنسخة JSON';
+      alert(error.message);
+    } finally {
+      pending = false;
+      linkButton.disabled = false;
+    }
+  }
+  window.addEventListener('beforeunload', event => {
+    if (pending) { event.preventDefault(); event.returnValue = true; }
+  });
   function exportData(){
-    const clean=clone(data);
-    const js=`window.QUIZ_SECTIONS = ${JSON.stringify(clean.sections,null,2)};\nwindow.QUIZ_PASSAGES = ${JSON.stringify(clean.passages,null,2)};\nwindow.QUESTION_BANK = ${JSON.stringify(clean.questions,null,2)};\n`;
+    const js=serialize(data);
     download(js,'questions.js','text/javascript;charset=utf-8'); toast('تم تصدير questions.js. استبدل الملف القديم به.');
   }
   function exportJson(){ download(JSON.stringify(data,null,2),'quiz-backup.json','application/json;charset=utf-8'); toast('تم تنزيل النسخة الاحتياطية.'); }

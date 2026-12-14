@@ -8,11 +8,11 @@
 <body>
 <header class="topbar">
   <div class="brand"><span class="brand-mark">إدارة</span><span>لوحة إدارة بنك الأسئلة</span></div>
-  <nav class="top-actions"><a class="nav-link" href="#passage-manager">إضافة قطعة</a><a href="index.html">العودة للاختبار</a><span id="save-state">التعديلات محفوظة محليًا</span></nav>
+  <nav class="top-actions"><a class="nav-link" href="#passage-manager">إضافة قطعة</a><a href="index.html">العودة للاختبار</a><span id="save-state">جارٍ تحميل questions.js…</span></nav>
 </header>
 <main class="layout">
-  <section class="intro"><div><p class="eyebrow">إدارة المحتوى</p><h1>إضافة الأسئلة وتعديلها</h1><p>حرّر الأقسام والأسئلة والقطع، ثم صدّر ملف بنك الأسئلة لتحديث موقع الاختبار.</p></div>
-    <div class="toolbar"><button id="export-js" class="primary">تصدير questions.js</button><button id="export-json">نسخة احتياطية JSON</button><label class="file-btn">استيراد نسخة JSON<input id="import-json" type="file" accept=".json,application/json"></label></div>
+  <section class="intro"><div><p class="eyebrow">إدارة المحتوى</p><h1>إضافة الأسئلة وتعديلها</h1><p>تبدأ اللوحة دائمًا من questions.js. اربط الملف لحفظ التعديلات فيه مباشرة أو صدّرها قبل إغلاق الصفحة.</p></div>
+    <div class="toolbar"><button id="link-file" class="primary" hidden>ربط questions.js</button><button id="export-js">تصدير questions.js</button><button id="export-json">نسخة احتياطية JSON</button><label class="file-btn">استيراد نسخة JSON<input id="import-json" type="file" accept=".json,application/json"></label></div>
   </section>
   <section class="summary" aria-label="إحصاءات">
     <div><strong id="total-questions">0</strong><span>سؤال</span></div><div><strong id="total-sections">0</strong><span>قسم</span></div><div><strong id="total-passages">0</strong><span>قطعة</span></div><div><strong id="total-ungraded">0</strong><span>غير محسوب / غير مؤكد</span></div>
@@ -55,7 +55,19 @@
       </form>
     </section>
   </div>
-  <section class="workflow-note"><strong>طريقة تحديث الموقع بعد التعديل</strong><ol><li>احفظ الأسئلة من لوحة الإدارة؛ تحفظ التعديلات مؤقتًا في هذا المتصفح أيضًا.</li><li>اضغط «تصدير questions.js».</li><li>استبدل ملف <code>questions.js</code> الموجود بجانب <code>index.html</code> بالملف الذي تم تنزيله.</li><li>افتح الاختبار لمشاهدة التحديثات.</li></ol><p>احتفظ بنسخة JSON احتياطية قبل استيراد بنك جديد أو استبداله.</p></section>
+  <section class="workflow-note"><strong>تحديث الاختبار</strong><p>في Chrome أو Edge، اضغط «ربط questions.js» واختر الملف بجانب index.html واسمح بالكتابة. تُحفظ التغييرات في الملف حتى تفصله أو تغلق الصفحة. انتظر ظهور «تم الحفظ في questions.js» ثم أعد تحميل الاختبار.</p><p>إذا لم يظهر زر الربط، صدّر الملف واستبدل النسخة القديمة يدويًا.</p></section>
 </main>
-<script src="questions.js"></script><script src="dashboard.js"></script>
+<script>
+  const bankScript = document.createElement('script');
+  bankScript.src = 'questions.js?v=' + Date.now();
+  bankScript.onload = () => {
+    const dashboard = document.createElement('script');
+    dashboard.src = 'dashboard.js?v=2';
+    document.body.append(dashboard);
+  };
+  bankScript.onerror = () => {
+    document.getElementById('save-state').textContent = 'تعذر تحميل questions.js. تحقق من الملف وأعد تحميل الصفحة.';
+  };
+  document.body.append(bankScript);
+</script>
 </body></html>
