@@ -1331,9 +1331,10 @@ window.QUESTION_BANK = [
     "section": "قسم القهوة السعودية",
     "question": "الرفض الودي أسوأ من القبول (الموافقة) من غير رغبة.",
     "options": [
+      "الرفض",
       "أسوأ"
     ],
-    "answer": 0,
+    "answer": 1,
     "highlight": "yellow",
     "sourcePage": 13
   },
@@ -2211,7 +2212,8 @@ window.QUESTION_BANK = [
     "section": "قسم حفظ القرآن عند الأطفال",
     "question": "كيف نحافظ على السلوكيات المتميزة؟",
     "options": [
-      "بالثناء عليها والحرص على تمتينها"
+      "بالثناء عليها والحرص على تنميتها",
+      "."
     ],
     "answer": 0,
     "highlight": "blue",
