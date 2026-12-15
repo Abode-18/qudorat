@@ -28,6 +28,12 @@ function updateProgress(){
   document.getElementById('section-count').textContent = `${qs.length} سؤالًا في هذا القسم`;
   document.getElementById('header-progress').textContent = `${Object.keys(answers).length} / ${bank.length} مجاب`;
 }
+function appendNote(card, text){
+  const note = document.createElement('p');
+  note.className = 'feedback question-note';
+  note.textContent = text;
+  card.appendChild(note);
+}
 function render(){
   result.hidden = true;
   form.hidden = false;
@@ -65,6 +71,7 @@ function render(){
     const number = document.createElement('span'); number.className = 'question-number';
     number.textContent = `السؤال ${index+1}`;
     top.append(title, number); card.appendChild(top);
+    if (q.note && !q.noteAfterSubmit) appendNote(card, q.note);
     const options = document.createElement('div'); options.className = 'options';
     q.options.forEach((label, i) => {
       const option = document.createElement('label'); option.className = 'option';
@@ -83,7 +90,7 @@ function render(){
   next.style.opacity = next.disabled ? '.45' : '1';
 }
 function grade(){
-  if (container.querySelector('.question-card .feedback')) {
+  if (container.querySelector('.question-card .grade-feedback')) {
     result.hidden = false;
     result.scrollIntoView({behavior:'smooth',block:'start'});
     return;
@@ -99,7 +106,7 @@ function grade(){
       if (q.answer !== null && q.answer !== undefined && i === q.answer) el.classList.add('correct');
       if (chosen === i && q.answer !== null && q.answer !== undefined && chosen !== q.answer) el.classList.add('wrong');
     });
-    const feedback = document.createElement('p'); feedback.className = 'feedback';
+    const feedback = document.createElement('p'); feedback.className = 'feedback grade-feedback';
     if (q.answer === null || q.ungraded || q.highlight === 'none') {
       ungraded++;
       feedback.textContent = 'هذا السؤال غير محسوب لأن المصدر لا يحدد إجابة موثوقة أو خيارات مكتملة.';
@@ -115,12 +122,7 @@ function grade(){
       wrong++; feedback.classList.add('bad'); feedback.textContent = `إجابتك: ${q.options[chosen]} · الإجابة حسب التظليل الأصفر: ${q.options[q.answer]}`;
     }
     card.appendChild(feedback);
-    if (q.note) {
-      const note = document.createElement('p');
-      note.className = 'feedback';
-      note.textContent = q.note;
-      card.appendChild(note);
-    }
+    if (q.note && q.noteAfterSubmit) appendNote(card, q.note);
   });
   const gradedTotal = qs.filter(q => q.highlight === 'yellow' && q.answer !== null && q.answer !== undefined && !q.ungraded).length;
   document.getElementById('score').textContent = `${correct} / ${gradedTotal}`;

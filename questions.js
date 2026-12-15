@@ -658,7 +658,8 @@ window.QUESTION_BANK = [
     "sourcePage": 3,
     "questionType": "odd-one-out",
     "originalStem": "خشية",
-    "note": "هنا الإجابة تصلح (توبة) وتصلح (تفكر)."
+    "note": "هنا الإجابة تصلح (توبة) وتصلح (تفكر).",
+    "noteAfterSubmit": true
   },
   {
     "id": 4,
@@ -2137,7 +2138,8 @@ window.QUESTION_BANK = [
     "sourcePage": 21,
     "questionType": "odd-one-out",
     "originalStem": "عنب",
-    "note": "الإجابة تصلح (عنب) وتصلح (ليمون)."
+    "note": "الإجابة تصلح (عنب) وتصلح (ليمون).",
+    "noteAfterSubmit": true
   },
   {
     "id": 109,
@@ -2473,7 +2475,8 @@ window.QUESTION_BANK = [
     "sourcePage": 25,
     "questionType": "odd-one-out",
     "originalStem": "صلب",
-    "note": "الإجابة تصلح (غليظ) وتصلح (ثابت)."
+    "note": "الإجابة تصلح (غليظ) وتصلح (ثابت).",
+    "noteAfterSubmit": true
   },
   {
     "id": 133,
@@ -3994,7 +3997,8 @@ window.QUESTION_BANK = [
     "sourcePage": 45,
     "questionType": "odd-one-out",
     "originalStem": "غليظ",
-    "note": "الإجابة تصلح (غليظ) وتصلح (ثابت)."
+    "note": "الإجابة تصلح (غليظ) وتصلح (ثابت).",
+    "noteAfterSubmit": true
   },
   {
     "id": 240,
@@ -4915,7 +4919,8 @@ window.QUESTION_BANK = [
     "sourcePage": 57,
     "questionType": "odd-one-out",
     "originalStem": "أصلع",
-    "note": "الإجابة تصلح (أصلع) لأن الباقي له علاقة باللون، وتصلح (أبرص) لأنه مرض."
+    "note": "الإجابة تصلح (أصلع) لأن الباقي له علاقة باللون، وتصلح (أبرص) لأنه مرض.",
+    "noteAfterSubmit": true
   },
   {
     "id": 303,
@@ -5493,7 +5498,8 @@ window.QUESTION_BANK = [
     "answer": 0,
     "highlight": "yellow",
     "sourcePage": 65,
-    "note": "ورد التظليل في التعليق أسفل الخيارات على «موارده – مصاريفه» باعتباره أدق إذا ورد."
+    "note": "ورد التظليل في التعليق أسفل الخيارات على «موارده – مصاريفه» باعتباره أدق إذا ورد.",
+    "noteAfterSubmit": true
   },
   {
     "id": 345,
@@ -6762,7 +6768,8 @@ window.QUESTION_BANK = [
     "highlight": "blue",
     "sourcePage": 88,
     "passageId": "إعادة_التدوير_والقوارير",
-    "note": "المختبر اختار (أ) لكن لابد من التأكد من النص الأصلي في الاختبار."
+    "note": "المختبر اختار (أ) لكن لابد من التأكد من النص الأصلي في الاختبار.",
+    "noteAfterSubmit": true
   },
   {
     "id": 437,
@@ -6925,7 +6932,8 @@ window.QUESTION_BANK = [
     "answer": 0,
     "highlight": "yellow",
     "sourcePage": 93,
-    "note": "وضع المصدر 100% بجانب (أ) و(ج)، والتظليل على (أ)."
+    "note": "وضع المصدر 100% بجانب (أ) و(ج)، والتظليل على (أ).",
+    "noteAfterSubmit": true
   },
   {
     "id": 450,
@@ -7261,7 +7269,8 @@ window.QUESTION_BANK = [
     "answer": 0,
     "highlight": "blue",
     "sourcePage": 102,
-    "note": "المؤلف ذكر احتمال صحة الخيارين الأول والثاني، والتظليل على الأول."
+    "note": "المؤلف ذكر احتمال صحة الخيارين الأول والثاني، والتظليل على الأول.",
+    "noteAfterSubmit": true
   },
   {
     "id": 475,
@@ -8958,7 +8967,8 @@ window.QUESTION_BANK = [
     "highlight": "blue",
     "sourcePage": 13,
     "passageId": "ملحق_55_الشخير",
-    "note": "إذا ورد «تفصيل» يكون أدق."
+    "note": "إذا ورد «تفصيل» يكون أدق.",
+    "noteAfterSubmit": true
   },
   {
     "id": 616,

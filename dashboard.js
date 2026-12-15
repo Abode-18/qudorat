@@ -107,6 +107,7 @@
     els.type.value=isOdd?'odd':'standard'; els.text.value=isOdd ? (q.prompt || '') : (q.question || '');
     els.highlight.value=q.highlight || 'none'; els.page.value=q.sourcePage ?? '';
     els.passage.value=q.passageId || ''; els.note.value=q.note || '';
+    $('q-note-time').value=q.noteAfterSubmit?'after':'before';
     renderOptions(q.options || [], q.answer);
     renderList();
   }
@@ -115,6 +116,7 @@
     $('editor-mode').textContent='إضافة سؤال'; $('editor-title').textContent='سؤال جديد';
     refreshSelects(); els.section.value=els.filter.value || data.sections[0] || '';
     els.type.value='standard'; els.text.value=''; els.highlight.value='yellow'; els.page.value=''; els.passage.value=''; els.note.value='';
+    $('q-note-time').value='before';
     renderOptions(['','','',''], null); renderList(); els.text.focus();
   }
   function renderOptions(options, answer){
@@ -152,6 +154,7 @@
     const old = !isNew ? data.questions.find(q=>q.id===selectedId) : null;
     const q={...(old||{}),id:old?.id ?? nextId(),section,question:isOdd?FIXED_ODD_TITLE:els.text.value.trim(),options,answer,highlight:els.highlight.value,sourcePage:els.page.value?Number(els.page.value):undefined,passageId:els.passage.value||undefined,note:els.note.value.trim()||undefined,type:isOdd?'odd-one-out':undefined,title:isOdd?FIXED_ODD_TITLE:undefined,prompt:isOdd?(els.text.value.trim()||undefined):undefined};
     if(q.highlight==='none') q.ungraded=true; else if(old?.ungraded && old.answer!==null) delete q.ungraded;
+    q.noteAfterSubmit = q.note && $('q-note-time').value==='after' ? true : undefined;
     Object.keys(q).forEach(k=>q[k]===undefined && delete q[k]);
     if(old){ const index=data.questions.findIndex(item=>item.id===old.id); data.questions[index]=q; }
     else { q.sortOrder = data.questions.filter(item=>item.section===section).length+1; data.questions.push(q); selectedId=q.id; isNew=false; }

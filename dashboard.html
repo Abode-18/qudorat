@@ -49,7 +49,8 @@
           <div class="field"><label for="q-page">رقم صفحة PDF</label><input id="q-page" type="number" min="1" placeholder="مثال: 12"></div>
           <div class="field"><label for="q-passage">القطعة المرتبطة (اختياري)</label><select id="q-passage"><option value="">لا توجد قطعة</option></select></div>
           <div class="field span-2"><label>الخيارات</label><div id="options-editor" class="options-editor"></div><div class="option-controls"><button type="button" id="add-option">+ إضافة خيار</button><span id="option-hint">يمكنك إضافة أو حذف الخيارات.</span></div></div>
-          <div class="field span-2"><label for="q-note">ملاحظة داخلية (اختياري)</label><textarea id="q-note" rows="2" placeholder="مثال: الخيار في المصدر غير واضح، يحتاج مراجعة"></textarea></div>
+          <div class="field span-2"><label for="q-note">ملاحظة للطالب (اختياري)</label><textarea id="q-note" rows="2" placeholder="مثال: صيغة أخرى للسؤال السابق."></textarea></div>
+          <div class="field span-2"><label for="q-note-time">وقت ظهور الملاحظة</label><select id="q-note-time"><option value="before">مع السؤال</option><option value="after">بعد التسليم فقط (إذا كانت تكشف الإجابة)</option></select></div>
         </div>
         <div class="save-row"><button class="primary" type="submit">حفظ السؤال</button><button type="button" id="cancel-edit">إلغاء</button><span id="form-message" role="status"></span></div>
       </form>
@@ -62,7 +63,7 @@
   bankScript.src = 'questions.js?v=' + Date.now();
   bankScript.onload = () => {
     const dashboard = document.createElement('script');
-    dashboard.src = 'dashboard.js?v=3';
+    dashboard.src = 'dashboard.js?v=4';
     document.body.append(dashboard);
   };
   bankScript.onerror = () => {
