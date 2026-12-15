@@ -65,9 +65,6 @@ function render(){
     const number = document.createElement('span'); number.className = 'question-number';
     number.textContent = `السؤال ${index+1}`;
     top.append(title, number); card.appendChild(top);
-    if (q.note) {
-      const note = document.createElement('p'); note.className = 'feedback'; note.textContent = q.note; card.appendChild(note);
-    }
     const options = document.createElement('div'); options.className = 'options';
     q.options.forEach((label, i) => {
       const option = document.createElement('label'); option.className = 'option';
@@ -86,6 +83,11 @@ function render(){
   next.style.opacity = next.disabled ? '.45' : '1';
 }
 function grade(){
+  if (container.querySelector('.question-card .feedback')) {
+    result.hidden = false;
+    result.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+  }
   const qs = currentQuestions();
   let correct = 0, wrong = 0, unanswered = 0, uncertain = 0, ungraded = 0;
   qs.forEach(q => {
@@ -113,6 +115,12 @@ function grade(){
       wrong++; feedback.classList.add('bad'); feedback.textContent = `إجابتك: ${q.options[chosen]} · الإجابة حسب التظليل الأصفر: ${q.options[q.answer]}`;
     }
     card.appendChild(feedback);
+    if (q.note) {
+      const note = document.createElement('p');
+      note.className = 'feedback';
+      note.textContent = q.note;
+      card.appendChild(note);
+    }
   });
   const gradedTotal = qs.filter(q => q.highlight === 'yellow' && q.answer !== null && q.answer !== undefined && !q.ungraded).length;
   document.getElementById('score').textContent = `${correct} / ${gradedTotal}`;
