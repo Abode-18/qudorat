@@ -7327,6 +7327,65 @@ window.QUESTION_BANK = [
     "passageId": "حديد_السيوف"
   },
   {
+    "id": 721,
+    "section": "56 - قسم الحرف اليدوية",
+    "question": "اتهام : براءة",
+    "options": [
+      "ضرب : اعتذار",
+      "وفاة : موت",
+      "اعتقال : قتل",
+      "وصل : سفر (عام : سنة)"
+    ],
+    "answer": 0,
+    "highlight": "yellow",
+    "sortOrder": 1
+  },
+  {
+    "id": 722,
+    "section": "56 - قسم الحرف اليدوية",
+    "question": "مزلاج : قفل",
+    "options": [
+      "قمح : شعير",
+      "سطح : درج",
+      "سور : حديقة"
+    ],
+    "answer": 0,
+    "highlight": "yellow",
+    "sortOrder": 2
+  },
+  {
+    "id": 723,
+    "section": "56 - قسم الحرف اليدوية",
+    "question": "اختر المفردة الشاذة",
+    "options": [
+      "جاهل",
+      "غبي",
+      "أحمق",
+      "شقي"
+    ],
+    "answer": 3,
+    "highlight": "yellow",
+    "type": "odd-one-out",
+    "title": "اختر المفردة الشاذة",
+    "sortOrder": 3
+  },
+  {
+    "id": 724,
+    "section": "56 - قسم الحرف اليدوية",
+    "question": "اختر المفردة الشاذة",
+    "options": [
+      "كتابة",
+      "قراءة",
+      "مشاهدة",
+      "مطالعة"
+    ],
+    "answer": 0,
+    "highlight": "yellow",
+    "type": "odd-one-out",
+    "title": "اختر المفردة الشاذة",
+    "sortOrder": 4
+  },
+  {
     "id": 479,
     "section": "56 - قسم الحرف اليدوية",
     "question": "إن .... العمل خير من .... فيه.",
